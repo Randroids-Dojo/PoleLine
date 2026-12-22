@@ -1197,6 +1197,9 @@ export class SegmentScreen implements Screen {
   }
 
   resize(): void {
+    // A tap or tip from the old camera could open a different segment after resize.
+    this.down = null;
+    this.gainLabels = [];
     this.cam.w = this.app.w;
     this.cam.h = this.app.h;
     this.glide = null;
